@@ -1,0 +1,176 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+body {
+    background-color: #EFF3F8;
+    color: #607D8B;
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: #2C3E50;
+    margin-top: 0;
+}
+
+h1 { font-size: 28px; font-weight: 600; }
+h2 { font-size: 22px; font-weight: 500; }
+h3 { font-size: 18px; font-weight: 500; }
+
+.text-main { color: #607D8B; font-size: 16px; }
+.text-label { color: #90A4AE; font-size: 14px; }
+.text-metric { color: #2C3E50; font-size: 36px; font-weight: 600; margin: 10px 0; }
+
+.text-positive { color: #A3BE8C; font-weight: 500; }
+.text-negative { color: #BF616A; font-weight: 500; }
+.text-warning { color: #EBCB8B; font-weight: 500; }
+
+/* Neumorphic Base */
+.neumorphic {
+    background-color: #EFF3F8;
+    border-radius: 20px;
+    box-shadow: 6px 6px 12px rgba(163, 177, 198, 0.4), -6px -6px 12px rgba(255, 255, 255, 0.7);
+    padding: 20px;
+    transition: all 0.3s ease;
+}
+
+/* Pressed State */
+.neumorphic-pressed, .neumorphic-btn:active {
+    box-shadow: inset 4px 4px 8px rgba(163, 177, 198, 0.5), inset -4px -4px 8px rgba(255, 255, 255, 0.6);
+}
+
+/* Button */
+.neumorphic-btn {
+    background-color: #EFF3F8;
+    border: none;
+    border-radius: 12px;
+    box-shadow: 4px 4px 8px rgba(163, 177, 198, 0.4), -4px -4px 8px rgba(255, 255, 255, 0.7);
+    color: #2C3E50;
+    font-weight: 500;
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-size: 16px;
+    width: 100%;
+    margin-top: 20px;
+    font-family: 'Inter', sans-serif;
+}
+
+.neumorphic-btn:hover {
+    background-color: #E6EBF1;
+}
+
+/* Inputs & Dropdowns */
+.Select-control, .rc-slider-track, .rc-slider-rail, .DateInput_input {
+    background-color: #EFF3F8 !important;
+    border: none !important;
+    border-radius: 12px !important;
+    box-shadow: inset 4px 4px 8px rgba(163, 177, 198, 0.4), inset -4px -4px 8px rgba(255, 255, 255, 0.7) !important;
+    color: #2C3E50 !important;
+}
+
+.Select-menu-outer {
+    background-color: #EFF3F8 !important;
+    border: none !important;
+    border-radius: 12px !important;
+    box-shadow: 6px 6px 12px rgba(163, 177, 198, 0.4), -6px -6px 12px rgba(255, 255, 255, 0.7) !important;
+}
+
+/* Dash Slider Customization */
+.rc-slider-handle {
+    border: none !important;
+    background-color: #EFF3F8 !important;
+    box-shadow: 2px 2px 5px rgba(163, 177, 198, 0.6), -2px -2px 5px rgba(255, 255, 255, 0.8) !important;
+    width: 20px !important;
+    height: 20px !important;
+    margin-top: -8px !important;
+}
+
+.rc-slider-track {
+    background-color: #81A1C1 !important;
+    box-shadow: none !important;
+}
+
+/* Layout Utilities */
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+    padding: 20px;
+    gap: 25px;
+    box-sizing: border-box;
+}
+
+.sidebar {
+    width: 320px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.main-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    overflow: hidden;
+}
+
+.kpi-row {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.kpi-card {
+    flex: 1;
+    min-width: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.charts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.chart-container {
+    width: 100%;
+}
+
+/* Loading Overlay */
+.loading-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(239, 243, 248, 0.7);
+    z-index: 100;
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.loading-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Data Table wrapper */
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .dashboard-container { flex-direction: column; }
+    .sidebar { width: 100%; }
+}
+@media (max-width: 768px) {
+    .charts-grid { grid-template-columns: 1fr; }
+}
